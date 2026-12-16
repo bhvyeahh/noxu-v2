@@ -1,19 +1,54 @@
 import Link from "next/link";
-const concepts = [
-  { n: "01", title: "Coffee after class.", detail: "A low-key catch-up, a new face, and no elaborate plans.", category: "Coffee & conversation", style: "coffee" },
-  { n: "02", title: "One more for doubles.", detail: "Find someone for your next game without chasing group chats.", category: "Sports & outdoors", style: "sports" },
-  { n: "03", title: "A film worth leaving home for.", detail: "Make the plan first. Find the company second.", category: "Films & culture", style: "film" },
+import { getOptionalAccount } from "@/lib/session";
+import ProductPreview from "@/components/landing/ProductPreview";
+
+function Arrow({ className = "" }: { className?: string }) {
+  return <svg className={className} width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg>;
+}
+
+const steps = [
+  { number: "01", title: "Find or create a plan.", description: "See what people nearby are up for, or host something yourself." },
+  { number: "02", title: "Join the group.", description: "Request to join, then chat with your group once accepted." },
+  { number: "03", title: "Go out.", description: "Meet in real life. Leave feedback and make your next plan." },
 ];
-export default function Home() {
-  return <main className="site">
-    <header className="masthead"><Link className="wordmark" href="/" aria-label="Noxu home">noxu<span>.</span></Link><div className="edition">CHANDIGARH / TRI-CITY<br/>CONCEPT EDITION 01</div><a className="navlink" href="#how">How it works ↗</a></header>
-    <section className="hero" aria-labelledby="hero-title">
-      <div className="hero-copy"><p className="eyebrow"><span className="dot"/> Made for life outside your screen.</p><h1 id="hero-title">Your friends<br className="desktop-break"/> are busy.<br/><em>The city isn’t.</em></h1><p className="intro">Coffee after class. A movie tonight. Badminton on Sunday. Find people who are up for the same things you are.</p><a className="cta" href="#ideas">See what Noxu is about <span aria-hidden="true">↗</span></a></div>
-      <div className="poster" aria-hidden="true"><div className="poster-top"><span>THE GOOD KIND<br/>OF GOING OUT.</span><span>30.73° N<br/>76.78° E</span></div><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="orbit orbit-three"/><div className="poster-type">OUT<br/><i>OF</i><br/>OFFICE<span>.</span></div><div className="poster-bottom"><span>LESS SCROLLING.</span><span>MORE REAL LIFE.</span></div></div>
-    </section>
-    <div className="strip"><span>SMALL GROUPS</span><span>LOCAL PLANS</span><span>REAL COMPANY</span><span>NO SWIPING</span></div>
-    <section className="ideas" id="ideas"><div className="section-head"><p className="eyebrow">01 / THE EVERYDAY</p><h2>Good plans don’t<br/>need a big occasion.</h2><p>Examples of what you could do on Noxu. These are concepts, not live events.</p></div><div className="concept-grid">{concepts.map(c=><article className="concept" key={c.n}><div className={`concept-art ${c.style}`} aria-hidden="true"><span>{c.n}</span><div className="shape"/></div><p className="eyebrow">{c.category}</p><h3>{c.title}</h3><p>{c.detail}</p></article>)}</div></section>
-    <section className="how" id="how"><p className="eyebrow">02 / FROM SCREEN TO STREET</p><h2>Make the plan.<br/>Meet the people.</h2><div className="how-grid">{[["01","Find a plan","Choose something nearby that suits your time and budget."],["02","Join in","Request a spot. The host confirms who is coming."],["03","Actually go","Coordinate privately and meet in a public place."]].map(([n,t,d])=><div key={n}><span className="number">{n}</span><h3>{t}</h3><p>{d}</p></div>)}</div></section>
-    <footer><div><Link className="wordmark" href="/">noxu<span>.</span></Link><p>More real life. Less scrolling.</p></div><div className="footer-note">Day 1 concept preview · Not a live service.{process.env.NODE_ENV === "development" && <><br/><Link href="/setup">Development setup ↗</Link></>}</div></footer>
-  </main>;
+
+export const dynamic = "force-dynamic";
+export default async function Home() {
+  const account = await getOptionalAccount();
+  const destination = account?.destination ?? "/register";
+  const label = account ? (destination === "/onboarding" ? "Complete profile" : "Open Noxu") : "Get started";
+  return (
+    <main className="landing" id="top">
+      <header className="site-header wrap">
+        <a className="wordmark" href="#top" aria-label="Noxu home">noxu<span>.</span></a>
+        <nav aria-label="Main navigation"><a href="#how">How it works</a><a href="#safety">Safety</a></nav>
+        <div className="landing-auth-actions">{!account && <Link href="/login" className="text-link">Log in</Link>}<Link href={destination} className="header-cta">{label} <Arrow /></Link></div>
+      </header>
+
+      <section className="hero wrap" aria-labelledby="hero-title">
+        <div className="hero-copy">
+          <div className="launch-label"><span className="location-indicator"/> Starting in Chandigarh &amp; Tri-City</div>
+          <h1 id="hero-title">Your friends<br className="desktop-break"/> are busy.<br/><span>The city isn’t.</span></h1>
+          <p className="hero-description">Find people nearby for coffee, movies, sports and whatever you feel like doing.</p>
+          <div className="hero-actions"><Link className="primary-button" href={destination}>{label} <Arrow/></Link><a className="text-link" href="#preview">Try the demo <span aria-hidden="true">↓</span></a></div>
+          <p className="hero-note">More real life. Less scrolling.</p>
+        </div>
+        <ProductPreview />
+      </section>
+
+      <section className="activity-band" aria-label="Things to do on Noxu"><div className="wrap activity-inner"><span>Coffee</span><span>Movies</span><span>Badminton</span><span>Board games</span><span>Weekend plans</span></div></section>
+
+      <section id="how" className="how-section wrap" aria-labelledby="how-title">
+        <div className="section-heading"><div><p className="eyebrow">How it works</p><h2 id="how-title">From “anyone up?”<br/>to <span>“see you there.”</span></h2></div><p>No swiping. No endless DMs. Just a plan worth leaving the house for.</p></div>
+        <div className="steps">{steps.map(step=><article className="step" key={step.number}><span className="step-number">{step.number}</span><h3>{step.title}</h3><p>{step.description}</p></article>)}</div>
+      </section>
+
+      <section id="safety" className="safety-section wrap" aria-labelledby="safety-title">
+        <div className="safety-panel"><div><p className="eyebrow">Designed for real life</p><h2 id="safety-title">Good company.<br/>Better boundaries.</h2><p className="safety-description">We&apos;re building safety into Noxu from the start.</p></div><div className="safety-list"><div><span className="check-icon" aria-hidden="true">✓</span><div><h3>You choose who joins.</h3><p>Host approval and members-only plan chats.</p></div></div><div><span className="check-icon" aria-hidden="true">✓</span><div><h3>Your location stays yours.</h3><p>Exact meeting details shared after acceptance.</p></div></div><div><span className="check-icon" aria-hidden="true">✓</span><div><h3>Community accountability.</h3><p>Feedback, reporting and blocking are planned for beta.</p></div></div></div></div>
+      </section>
+
+      <section className="closing wrap"><div><p className="eyebrow">Coming to the Tri-City</p><h2>See you <span>out there.</span></h2></div><Link href={destination} className="primary-button">{account ? label : "Join Noxu"} <Arrow/></Link></section>
+      <footer className="site-footer wrap"><a className="wordmark" href="#top" aria-label="Noxu home">noxu<span>.</span></a><p>Made for life outside your screen.</p><span>Private beta in development</span></footer>
+    </main>
+  );
 }

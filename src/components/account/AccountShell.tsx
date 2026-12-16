@@ -1,0 +1,4 @@
+import Link from 'next/link';
+import type { ReactNode } from 'react';
+import { logout } from '@/app/auth/actions';
+export function AccountShell({children,active}:{children:ReactNode;active:'onboarding'|'explore'|'profile'}){return <div className="account-layout"><header className="account-nav wrap"><Link href="/" className="wordmark" aria-label="Noxu home">noxu<span>.</span></Link><nav aria-label="Account navigation">{active!=='onboarding'&&<><Link href="/explore" aria-current={active==='explore'?'page':undefined}>Explore</Link><Link href="/saved">Saved</Link><Link href="/profile" aria-current={active==='profile'?'page':undefined}>Profile</Link></>}</nav><form action={logout}><button className="logout-button" type="submit">Log out</button></form></header><main className="account-content wrap">{children}</main><footer className="account-bottom wrap">Noxu · Private beta development</footer></div>;}

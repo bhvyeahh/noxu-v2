@@ -12,3 +12,6 @@
 - future experiences, ticket_orders and payment_events: integer INR paise, provider references, verified webhooks, idempotency, refunds; deferred.
 
 RLS tests must prove anonymous access is limited to safe plan summaries, strangers cannot read private venues/messages, participants cannot impersonate, only hosts approve, concurrency cannot exceed capacity, blocked users cannot interact. Migrations and tests are scheduled with each feature. Only day1-health.sql runs today; no tables are created.
+
+## Implemented Day 3
+`supabase/migrations/20261216_day3.sql` is the source of truth. Profiles have self-only SELECT/INSERT/UPDATE via RLS; waitlist is authenticated opt-in with FK to profile, self-only select/insert/delete. No public profile reads. DOB is private and checked at least 18 (self-reported, not identity verification). Private storage bucket `noxu-avatars`, one object path `<uid>/avatar`, owner-only policies; signed URLs expire after 10 minutes. Future public profile projection must omit private fields. Plans, participants, messages, reports and payments are deliberately not created yet.

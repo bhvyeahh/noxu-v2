@@ -1,0 +1,6 @@
+import { redirect } from 'next/navigation';
+import { getAccount,getAvatar } from '@/lib/session';
+import { AccountShell } from '@/components/account/AccountShell';
+import { ProfileForm } from '@/components/account/ProfileForm';
+import { AvatarPanel } from '@/components/account/AvatarPanel';
+export default async function OnboardingPage(){const {supabase,user,profile}=await getAccount();if(profile)redirect('/explore');const avatar=await getAvatar(supabase,user.id);const max=new Date();max.setUTCFullYear(max.getUTCFullYear()-18);return <AccountShell active="onboarding"><header className="account-intro"><p className="eyebrow">Make it yours</p><h1>First, a little about you.</h1><p>Good plans start with the right people. Set up your profile to get started.</p></header><div className="profile-layout"><div className="account-panel"><ProfileForm profile={null} mode="create" maxBirthDate={max.toISOString().slice(0,10)}/></div><aside><AvatarPanel avatar={avatar} name=""/><div className="quiet-panel"><h3>Privacy, by default.</h3><p>Your email, birth date and profile information stay private in this development build. We don’t need your precise location.</p></div></aside></div></AccountShell>;}

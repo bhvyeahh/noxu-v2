@@ -1,0 +1,7 @@
+import Link from 'next/link';
+import { formatBudget,formatDate,type Plan } from '@/lib/plans';
+import { ActionForm } from '@/components/account/ActionForm';
+import { savePlan,unsavePlan } from '@/app/explore/actions';
+const palettes:Record<string,string>={'Coffee & food':'coffee',Movies:'movies',Badminton:'sports',Cricket:'sports',Fitness:'sports','Walks & outdoors':'outdoors','Weekend outings':'outdoors','Board games':'games',Gaming:'games'};
+export function SaveControl({id,saved}:{id:string;saved:boolean}){return <ActionForm key={String(saved)} action={saved?unsavePlan:savePlan} label={saved?'Remove saved plan':'Save plan'} pendingLabel="Saving…" secondary className="plan-save"><input type="hidden" name="plan_id" value={id}/></ActionForm>;}
+export function PlanCard({plan,saved}:{plan:Plan;saved:boolean}){return <article className="plan-card"><Link href={`/explore/${plan.id}`} className={`plan-poster ${palettes[plan.category]??'culture'}`}><span>{plan.city} / {plan.category}</span><strong>{plan.title}</strong><span>{formatDate(plan.starts_at)}</span></Link><div className="plan-card-info"><p className="plan-meta">{plan.locality} · Group of up to {plan.capacity}</p><p className="plan-price">{formatBudget(plan)} <span>estimated / person</span></p><div className="plan-card-actions"><Link href={`/explore/${plan.id}`} className="plan-view">View plan</Link><SaveControl id={plan.id} saved={saved}/></div></div></article>;}

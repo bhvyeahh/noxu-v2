@@ -14,3 +14,9 @@ No credentials should be pasted into chat. Read docs/ for scope, design, data, v
 
 ## Verification limits
 Source generated and inspected, but dependency installation, runtime rendering and live Supabase checks must be performed locally. Versions use compatible ranges; npm install resolves available releases and produces a lockfile. The visual uses system fonts and original CSS graphics, not external photos. Do not deploy this as an operational service.
+
+## Day 2 Dark Edition
+See `DAY-02-DARK-INSTALL.md` for installation and verification. The homepage is a client-side product preview, not the live platform. The earlier Day 2 designs have been superseded.
+
+## Day 3 update
+Follow [DAY-03-INSTALL.md](DAY-03-INSTALL.md) for migration, SMTP, email templates and tests. The Dark Edition landing stays intact; real account registration is now wired to Supabase. Do not use earlier Day 2 Motion package over this update.

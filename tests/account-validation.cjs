@@ -1,0 +1,31 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
+// Pure validation regression tests. Run npm run test:day3 (Node >=22).
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const ts = require('typescript');
+const vm = require('node:vm');
+const code = ts.transpileModule(fs.readFileSync('src/lib/account.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+const ctx = {exports:{},Date,TextEncoder,FormData,Set,Number};
+vm.runInNewContext(code,ctx);
+const a=ctx.exports;
+const now=new Date('2026-12-16T12:00:00Z');
+assert.equal(a.ageAtLeast18('2008-12-16',now),true);
+assert.equal(a.ageAtLeast18('2008-12-17',now),false);
+assert.equal(a.ageAtLeast18('2000-02-30',now),false);
+assert.equal(a.ageAtLeast18('1899-12-31',now),false);
+assert.equal(a.ageAtLeast18('garbage',now),false);
+assert.equal(a.validEmail('hello@example.com'),true);
+assert.equal(a.validEmail('bad address@example.com'),false);
+assert.equal(a.validPassword('123456789'),false);
+assert.equal(a.validPassword('  password  '),true);
+assert.equal(a.validPassword('😀'.repeat(19)),false);
+const f = new FormData();
+f.set('display_name','  Noxu Tester  ');f.set('date_of_birth','2000-01-01');f.set('city','Mohali');f.set('bio','Hello');f.append('interests','Movies');f.append('interests','Movies');
+assert.equal(a.readProfile(f).data.display_name,'Noxu Tester');
+assert.equal(a.readProfile(f).data.interests.length,1);
+f.set('city','Delhi');assert.ok(a.readProfile(f).error);f.set('city','Kharar');
+f.append('interests','Unknown');assert.ok(a.readProfile(f).error);f.delete('interests');assert.ok(a.readProfile(f).error);
+f.append('interests','Movies');f.set('date_of_birth','2099-01-01');assert.ok(a.readProfile(f).error);
+f.set('date_of_birth','2000-01-01');f.set('bio','a'.repeat(241));assert.ok(a.readProfile(f).error);
+f.set('bio','');f.append('availability','Unknown');assert.ok(a.readProfile(f).error);
+console.log('Day 3 validation: all 18 assertions passed.');
