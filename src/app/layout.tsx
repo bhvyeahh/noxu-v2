@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import {RealtimeProvider} from "@/components/communication/RealtimeProvider";
 
 export const metadata: Metadata = {
   title: "Noxu — Your friends are busy. The city isn't.",
@@ -8,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en-IN" data-scroll-behavior="smooth"><body>{children}</body></html>;
+  return <html lang="en-IN" data-scroll-behavior="smooth"><body><RealtimeProvider>{children}</RealtimeProvider></body></html>;
 }

@@ -22,6 +22,7 @@ export function readProfile(form:FormData) {
   const interests=[...new Set(form.getAll('interests').filter((v):v is string=>typeof v==='string'))];
   const availability=[...new Set(form.getAll('availability').filter((v):v is string=>typeof v==='string'))];
   if(display_name.length<2||display_name.length>50) return {error:'Enter a name between 2 and 50 characters.'} as const;
+  if(/https?:\/\/|www\.|@|[0-9][0-9 ()+.-]{8,}[0-9]/i.test(display_name)||Array.from(display_name).some(c=>c.charCodeAt(0)<32||c.charCodeAt(0)===127)) return {error:'Use your name, without links or contact details.'} as const;
   if(!ageAtLeast18(date_of_birth)) return {error:'Noxu is for adults aged 18 or older. Enter a valid date of birth.'} as const;
   if(!(CITIES as readonly string[]).includes(city)) return {error:'Choose a Tri-City location.'} as const;
   if(bio.length>240) return {error:'Keep your bio under 240 characters.'} as const;

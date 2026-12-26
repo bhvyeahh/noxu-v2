@@ -1,6 +1,6 @@
 import { CITIES, INTERESTS } from './account';
-export const PLAN_COLUMNS = 'id,title,description,category,city,locality,starts_at,budget_min,budget_max,capacity' as const;
-export type Plan = { id:string; title:string; description:string; category:string; city:string; locality:string; starts_at:string; budget_min:number; budget_max:number; capacity:number };
+export const PLAN_COLUMNS = 'id,title,description,category,city,locality,starts_at,budget_min,budget_max,capacity,duration_minutes' as const;
+export type Plan = { id:string; title:string; description:string; category:string; city:string; locality:string; starts_at:string; budget_min:number; budget_max:number; capacity:number;duration_minutes:number };
 export type Search = Record<string,string|string[]|undefined>;
 export const PAGE_SIZE=12;
 const DAY=86400000, IST=19800000;

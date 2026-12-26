@@ -8,3 +8,6 @@ Every delivery is a full starter or a clearly marked patch zip, with change mani
 
 ## Day 3 implementation
 Supabase SSR client in `src/lib/supabase/server.ts`, cookie refresh in `src/proxy.ts`, server-side `getUser()` for every protected route and mutation. `src/app/auth/actions.ts` and `src/app/profile/actions.ts` implement authenticated flows; no service-role client. Email templates use token-hash verification through a confirmation POST, optional Google uses PKCE callback. Account UI shares dark design tokens. Day 3 supports development testing, not public signup until abuse, privacy and moderation readiness is reviewed.
+
+## Day 10 communication
+One private per-user Broadcast topic, authenticated by Supabase Realtime RLS. Owner-side database triggers emit only fixed refresh scopes after mutation. No Postgres Changes publication for app tables. The browser refetches authenticated snapshots (or unread count) on a hint; every request rechecks membership and access. Typing is a throttled server RPC with one expiring row per actor, no drafts or identity in broadcasts. A single shared client, automatic reconnect and visible-page polling cover missed events and expiry. This is not end-to-end encryption or automatic emergency messaging.

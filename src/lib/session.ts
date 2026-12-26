@@ -30,3 +30,25 @@ export async function getOptionalAccount() {
   const {data:profile,error:profileError} = await supabase.from('profiles').select('id').eq('id',user.id).maybeSingle();
   return { user, destination: profileError || profile ? '/explore' : '/onboarding' };
 }
+
+export async function getBetaStatus(supabase:Awaited<ReturnType<typeof createClient>>) {
+ const {data,error}=await supabase.rpc('noxu_beta_status').maybeSingle();
+ if(error||!data)throw new Error('Account access unavailable. Check the migration health at /setup and apply the missing migration.');
+ return data as import('@/lib/safety').BetaStatus;
+}
+export async function requireBeta(){
+ const account=await requireProfile();const beta=await getBetaStatus(account.supabase);
+ if(beta.state!=='approved')redirect('/beta');
+ return {...account,beta};
+}
+export async function requireStaff(){
+ const account=await requireProfile();const beta=await getBetaStatus(account.supabase);
+ if(!beta.is_admin)redirect('/beta');
+ return {...account,beta};
+}
+
+export async function getPilotStatus(supabase:Awaited<ReturnType<typeof createClient>>){
+ const {data,error}=await supabase.rpc('noxu_pilot_status').maybeSingle();
+ if(error||!data)throw new Error('Pilot settings unavailable. Apply the Day 9 migration.');
+ return data as import('@/lib/pilot').PilotStatus;
+}

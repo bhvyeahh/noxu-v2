@@ -10,7 +10,7 @@ export async function saveProfile(_:ActionState,form:FormData):Promise<ActionSta
   if('error' in parsed)return {error:parsed.error};
   const {error}=await supabase.from('profiles').upsert({id:user.id,...parsed.data},{onConflict:'id'});
   if(error)return {error:'Could not save your profile. Check your details and try again.'};
-  revalidatePath('/'); revalidatePath('/profile'); revalidatePath('/explore');
+  revalidatePath('/'); revalidatePath('/profile'); revalidatePath('/explore');revalidatePath('/beta');
   if(textValue(form,'mode')==='edit')return {success:'Your profile is updated.'};
   redirect('/explore');
 }
@@ -28,25 +28,26 @@ export async function uploadAvatar(_:ActionState,form:FormData):Promise<ActionSt
   if(!mime||mime!==file.type)return {error:'Choose a valid JPEG, PNG or WebP image.'};
   const {error}=await supabase.storage.from('noxu-avatars').upload(`${user.id}/avatar`,file,{contentType:mime,cacheControl:'60',upsert:true});
   if(error)return {error:'Could not upload your photo. Check the image and try again.'};
-  revalidatePath('/onboarding'); revalidatePath('/'); revalidatePath('/profile'); revalidatePath('/explore');
+  revalidatePath('/onboarding'); revalidatePath('/'); revalidatePath('/profile'); revalidatePath('/explore');revalidatePath('/beta');
+  if(textValue(form,'continue_explore')==='yes')redirect('/explore');
   return {success:'Photo saved.'};
 }
 export async function removeAvatar():Promise<ActionState>{
   const {supabase,user}=await requireUser();
   const {error}=await supabase.storage.from('noxu-avatars').remove([`${user.id}/avatar`]);
   if(error)return {error:'Could not remove your photo. Try again.'};
-  revalidatePath('/onboarding'); revalidatePath('/'); revalidatePath('/profile'); revalidatePath('/explore');
+  revalidatePath('/onboarding'); revalidatePath('/'); revalidatePath('/profile'); revalidatePath('/explore');revalidatePath('/beta');
   return {success:'Photo removed.'};
 }
 export async function joinWaitlist():Promise<ActionState>{
   const {supabase,user}=await requireProfile();
   const {error}=await supabase.from('waitlist').insert({user_id:user.id});
   if(error&&error.code!=='23505')return {error:'Could not save your early-access preference. Try again.'};
-  revalidatePath('/explore');return {success:'You’re on the early-access list.'};
+  revalidatePath('/explore');revalidatePath('/beta');return {success:'You’re on the early-access list.'};
 }
 export async function leaveWaitlist():Promise<ActionState>{
   const {supabase,user}=await requireProfile();
   const {error}=await supabase.from('waitlist').delete().eq('user_id',user.id);
   if(error)return {error:'Could not remove your early-access preference. Try again.'};
-  revalidatePath('/explore');return {success:'You’ve left the early-access list.'};
+  revalidatePath('/explore');revalidatePath('/beta');return {success:'You’ve left the early-access list.'};
 }

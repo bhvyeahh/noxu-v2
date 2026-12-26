@@ -8,7 +8,7 @@ function Arrow({ className = "" }: { className?: string }) {
 
 const steps = [
   { number: "01", title: "Find or create a plan.", description: "See what people nearby are up for, or host something yourself." },
-  { number: "02", title: "Join the group.", description: "Request to join, then chat with your group once accepted." },
+  { number: "02", title: "Join the group.", description: "Request to join a small group. Your host decides." },
   { number: "03", title: "Go out.", description: "Meet in real life. Leave feedback and make your next plan." },
 ];
 
@@ -44,11 +44,11 @@ export default async function Home() {
       </section>
 
       <section id="safety" className="safety-section wrap" aria-labelledby="safety-title">
-        <div className="safety-panel"><div><p className="eyebrow">Designed for real life</p><h2 id="safety-title">Good company.<br/>Better boundaries.</h2><p className="safety-description">We&apos;re building safety into Noxu from the start.</p></div><div className="safety-list"><div><span className="check-icon" aria-hidden="true">✓</span><div><h3>You choose who joins.</h3><p>Host approval and members-only plan chats.</p></div></div><div><span className="check-icon" aria-hidden="true">✓</span><div><h3>Your location stays yours.</h3><p>Exact meeting details shared after acceptance.</p></div></div><div><span className="check-icon" aria-hidden="true">✓</span><div><h3>Community accountability.</h3><p>Feedback, reporting and blocking are planned for beta.</p></div></div></div></div>
+        <div className="safety-panel"><div><p className="eyebrow">Designed for real life</p><h2 id="safety-title">Good company.<br/>Better boundaries.</h2><p className="safety-description">We&apos;re building safety into Noxu from the start.</p></div><div className="safety-list"><div><span className="check-icon" aria-hidden="true">✓</span><div><h3>You choose who joins.</h3><p>Hosts approve requests. Only small groups at host-confirmed public places.</p></div></div><div><span className="check-icon" aria-hidden="true">✓</span><div><h3>Your location stays yours.</h3><p>Review the public venue before joining. No personal GPS is shared.</p></div></div><div><span className="check-icon" aria-hidden="true">✓</span><div><h3>Community accountability.</h3><p>Report and block members. Staff review concerns manually.</p></div></div></div></div>
       </section>
 
       <section className="closing wrap"><div><p className="eyebrow">Coming to the Tri-City</p><h2>See you <span>out there.</span></h2></div><Link href={destination} className="primary-button">{account ? label : "Join Noxu"} <Arrow/></Link></section>
-      <footer className="site-footer wrap"><a className="wordmark" href="#top" aria-label="Noxu home">noxu<span>.</span></a><p>Made for life outside your screen.</p><span>Private beta in development</span></footer>
+      <footer className="site-footer wrap"><a className="wordmark" href="#top" aria-label="Noxu home">noxu<span>.</span></a><p>Made for life outside your screen.</p><span className="site-policy-links"><Link href="/privacy">Privacy</Link><Link href="/terms">Beta rules</Link></span></footer>
     </main>
   );
 }

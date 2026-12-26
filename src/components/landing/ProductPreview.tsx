@@ -10,14 +10,14 @@ function Chevron() {return <svg width="16" height="16" viewBox="0 0 24 24" fill=
 function CityMap() {
   return <div className="preview-map" aria-hidden="true">
     <svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice" className="map-drawing">
-      <defs><pattern id="city-grid" width="68" height="55" patternUnits="userSpaceOnUse" patternTransform="rotate(-19)"><rect width="68" height="55" fill="#292e2a"/><rect x="5" y="5" width="57" height="44" rx="3" fill="#303731" stroke="#3e4840"/><path d="M0 0H68M0 0V55" stroke="#50574f" strokeWidth="4"/><path d="M33 5v44M5 27h57" stroke="#424a43" strokeWidth="1.5"/></pattern></defs>
+      <defs><pattern id="city-grid" width="68" height="55" patternUnits="userSpaceOnUse" patternTransform="rotate(-19)"><rect width="68" height="55" fill="#110b08"/><rect x="5" y="5" width="57" height="44" rx="3" fill="#1d110d" stroke="#382218"/><path d="M0 0H68M0 0V55" stroke="#4f3327" strokeWidth="4"/><path d="M33 5v44M5 27h57" stroke="#3e2b21" strokeWidth="1.5"/></pattern></defs>
       <rect width="480" height="240" fill="url(#city-grid)"/>
-      <path d="M-10 25 90 0 120 40 83 80 15 72Z M354 0 480 0 480 79 438 93 391 63Z M318 164 380 139 440 182 435 242 323 242Z" fill="#3a4936"/>
-      <path d="M407 0h73v42l-24 6-26-17Z" fill="#394e53"/>
-      <g fill="none" stroke="#242a25" strokeWidth="12"><path d="M-20 178 500 18M101-20 246 260M-20 62 500 197M318-20 159 260"/></g>
-      <g fill="none" stroke="#70786b" strokeWidth="6"><path d="M-20 178 500 18M101-20 246 260M-20 62 500 197M318-20 159 260"/></g>
-      <g fill="#a5aea0" fontSize="9" fontFamily="Arial,sans-serif" letterSpacing="1"><text x="51" y="103">SECTOR 17</text><text x="328" y="111">SECTOR 26</text><text x="66" y="206">SECTOR 35</text><text x="388" y="218">PARK</text></g>
-      <circle cx="244" cy="111" r="56" fill="#dceba2" fillOpacity=".06" stroke="#dceba2" strokeOpacity=".42" strokeDasharray="4 5"/><circle cx="244" cy="111" r="6" fill="#dceba2" stroke="#20251f" strokeWidth="3"/>
+      <path d="M-10 25 90 0 120 40 83 80 15 72Z M354 0 480 0 480 79 438 93 391 63Z M318 164 380 139 440 182 435 242 323 242Z" fill="#26120b"/>
+      <path d="M407 0h73v42l-24 6-26-17Z" fill="#442419"/>
+      <g fill="none" stroke="#110907" strokeWidth="12"><path d="M-20 178 500 18M101-20 246 260M-20 62 500 197M318-20 159 260"/></g>
+      <g fill="none" stroke="#785445" strokeWidth="6"><path d="M-20 178 500 18M101-20 246 260M-20 62 500 197M318-20 159 260"/></g>
+      <g fill="#c8aa9a" fontSize="9" fontFamily="Arial,sans-serif" letterSpacing="1"><text x="51" y="103">SECTOR 17</text><text x="328" y="111">SECTOR 26</text><text x="66" y="206">SECTOR 35</text><text x="388" y="218">PARK</text></g>
+      <circle cx="244" cy="111" r="56" fill="#f18b63" fillOpacity=".06" stroke="#f18b63" strokeOpacity=".42" strokeDasharray="4 5"/><circle cx="244" cy="111" r="6" fill="#f18b63" stroke="#100a08" strokeWidth="3"/>
     </svg>
     <span className="map-tag tag-sports">Badminton</span><span className="map-tag tag-movie">Movies</span><span className="map-tag tag-coffee"><Coffee/> Coffee · 5 pm</span><span className="map-caption">Illustrative map</span>
   </div>;

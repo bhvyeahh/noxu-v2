@@ -40,7 +40,7 @@ Resend (https://resend.com/login): verify a sender domain you control (e.g. noxu
 - Host: `smtp.resend.com`
 - Port: `587` (STARTTLS; if UI/provider requires different settings, follow Resend SMTP docs)
 - Username: `resend`
-- Password: Resend API key (paste only into dashboard)
+- In the SMTP credential field, enter your newly generated sending key directly in the Supabase dashboard. Never put the value in a file or Git.
 - Disable email link tracking if enabled; it can interfere with verification links.
 Review Authentication > Rate Limits for your testing volume. Save, then test a registration. No need to put the Resend key into source code. Resend may require verified DNS and has usage limits. Docs: https://resend.com/docs/send-with-smtp and https://resend.com/supabase .
 

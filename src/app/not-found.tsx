@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function NotFound(){return <main className="policy-page"><Link className="wordmark" href="/">noxu<span>.</span></Link><header><h1>This page isn’t available.</h1><p>The plan may have ended, been removed or may not be visible to your account.</p></header><footer><Link className="primary-button" href="/explore">Explore plans</Link><Link className="outline-button" href="/">Home</Link></footer></main>;}

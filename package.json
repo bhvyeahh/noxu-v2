@@ -1,6 +1,6 @@
 {
   "name": "noxu",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -8,27 +8,39 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test:day3": "node tests/account-validation.cjs"
+    "test:day3": "node tests/account-validation.cjs",
+    "test:day4": "node tests/discovery-validation.cjs",
+    "test:day5": "node tests/hosting-validation.cjs",
+    "test": "npm run test:day3 && npm run test:day4 && npm run test:day5 && npm run test:db && npm run test:day6 && npm run test:day7 && npm run test:day8 && npm run test:day9 && npm run test:day10",
+    "test:db": "node tests/hosting-database.mjs",
+    "test:day6": "node tests/safety-database.mjs",
+    "test:day7": "node tests/communication-database.mjs",
+    "test:day8": "node tests/trust-database.mjs && node tests/venue-validation.cjs",
+    "test:day9": "node tests/launch-database.mjs && node tests/launch-validation.cjs && node tests/trust-database.mjs --day9",
+    "check:launch": "node scripts/check-launch.mjs",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "test:day10": "node tests/realtime-database.mjs && node tests/realtime-validation.cjs"
   },
   "engines": {
     "node": ">=22.0.0"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.110.6",
     "next": "^16.5.1",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
-    "@supabase/ssr": "^0.12.7",
-    "@supabase/supabase-js": "^2.110.6",
     "server-only": "0.0.1"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
     "@tailwindcss/postcss": "^4",
-    "tailwindcss": "^4",
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "^16.5.1",
+    "tailwindcss": "^4",
     "typescript": "^5"
   }
 }

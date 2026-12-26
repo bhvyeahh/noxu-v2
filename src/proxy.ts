@@ -4,6 +4,7 @@ import { supabaseConfig } from '@/lib/supabase/config';
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({request});
+  response.headers.set('Cache-Control','private, no-store');
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) return response;
   const {url,key} = supabaseConfig();
   const supabase = createServerClient(url,key,{cookies:{
@@ -19,4 +20,4 @@ export async function proxy(request: NextRequest) {
   response.headers.set('Cache-Control','private, no-store');
   return response;
 }
-export const config = { matcher: ['/','/saved/:path*','/login','/register','/forgot-password','/verify-email','/reset-password','/onboarding/:path*','/explore/:path*','/profile/:path*','/auth/:path*'] };
+export const config = { matcher: ['/','/saved/:path*','/host/:path*','/my-plans/:path*','/safety/:path*','/beta/:path*','/admin/:path*','/chat/:path*','/inbox/:path*','/api/communication/:path*','/api/venues/:path*','/account/:path*','/api/account/:path*','/login','/register','/forgot-password','/verify-email','/reset-password','/onboarding/:path*','/explore/:path*','/profile/:path*','/auth/:path*'] };
